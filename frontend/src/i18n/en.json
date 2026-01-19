@@ -1,0 +1,85 @@
+{
+  "navbar": {
+    "home": "Home",
+    "saved": "Saved Articles",
+    "admin": "Admin",
+    "logout": "Logout",
+    "selectLanguage": "Select Language"
+  },
+  "auth": {
+    "signup": "Sign Up",
+    "login": "Login",
+    "register": "Register",
+    "email": "Email Address",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "fullName": "Full Name",
+    "alreadyHaveAccount": "Already have an account?",
+    "dontHaveAccount": "Don't have an account?",
+    "loginNow": "Login Now",
+    "signupNow": "Sign Up Now",
+    "signingIn": "Signing in...",
+    "signingUp": "Signing up...",
+    "invalidCredentials": "Invalid email or password",
+    "registrationSuccess": "Registration successful! Please log in.",
+    "loginSuccess": "Login successful!"
+  },
+  "categories": {
+    "selectCategories": "Select Your Favorite Categories",
+    "business": "Business",
+    "entertainment": "Entertainment",
+    "general": "General",
+    "health": "Health",
+    "science": "Science",
+    "sports": "Sports",
+    "technology": "Technology",
+    "selectAtLeastOne": "Please select at least one category",
+    "continue": "Continue to News"
+  },
+  "newsFeed": {
+    "personalizedNews": "Personalized News Feed",
+    "noArticles": "No articles found. Try selecting different categories.",
+    "readMore": "Read More",
+    "save": "Save Article",
+    "saved": "Article Saved!",
+    "loading": "Loading news...",
+    "error": "Error loading news",
+    "search": "Search news...",
+    "category": "Category",
+    "searchResults": "Search Results for"
+  },
+  "newsDetail": {
+    "publishedBy": "Published by",
+    "on": "on",
+    "source": "Source",
+    "author": "Author",
+    "saveArticle": "Save Article",
+    "removeSaved": "Remove from Saved",
+    "backToFeed": "Back to Feed"
+  },
+  "savedArticles": {
+    "savedArticles": "Saved Articles",
+    "noSavedArticles": "You haven't saved any articles yet.",
+    "startSaving": "Start saving articles to read them later!"
+  },
+  "admin": {
+    "adminDashboard": "Admin Dashboard",
+    "totalUsers": "Total Users",
+    "totalSavedArticles": "Total Saved Articles",
+    "languagePreferences": "Language Preferences",
+    "popularCategories": "Popular Categories",
+    "noData": "No data available"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "welcome": "Welcome"
+  }
+}

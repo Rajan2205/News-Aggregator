@@ -1,0 +1,85 @@
+{
+  "navbar": {
+    "home": "ઘર",
+    "saved": "સંરક્ષિત લેખો",
+    "admin": "વ્યવસ્થાપક",
+    "logout": "લૉગઆઉટ",
+    "selectLanguage": "ભાષા પસંદ કરો"
+  },
+  "auth": {
+    "signup": "સાઇન અપ",
+    "login": "લૉગિન",
+    "register": "નોંધણી",
+    "email": "ઇમેલ સરનામું",
+    "password": "પાસવર્ડ",
+    "confirmPassword": "પાસવર્ડની પુષ્ટિ કરો",
+    "fullName": "સંપૂર્ણ નામ",
+    "alreadyHaveAccount": "પહેલાથી એકાઉન્ટ છે?",
+    "dontHaveAccount": "એકાઉન્ટ નથી?",
+    "loginNow": "હવે લૉગિન કરો",
+    "signupNow": "હવે સાઇન અપ કરો",
+    "signingIn": "સાઇન ઇન કરવામાં આવી રહ્યું છે...",
+    "signingUp": "સાઇન અપ કરવામાં આવી રહ્યું છે...",
+    "invalidCredentials": "અમાન્ય ઇમેલ અથવા પાસવર્ડ",
+    "registrationSuccess": "નોંધણી સફળ! કૃપયા લૉગિન કરો.",
+    "loginSuccess": "લૉગિન સફળ!"
+  },
+  "categories": {
+    "selectCategories": "તમારી પસંદીદા કેટેગરીઓ પસંદ કરો",
+    "business": "વ્યવસાય",
+    "entertainment": "મનોરંજન",
+    "general": "સામાન્ય",
+    "health": "આરોગ્ય",
+    "science": "વિજ્ઞાન",
+    "sports": "રમત",
+    "technology": "તકનીકી",
+    "selectAtLeastOne": "કૃપયા ઓછામાં ઓછી એક કેટેગરી પસંદ કરો",
+    "continue": "સમાચારો પર ચાલુ રાખો"
+  },
+  "newsFeed": {
+    "personalizedNews": "ব્યક્તિગતકૃત સમાચાર ફીડ",
+    "noArticles": "કોઈ લેખ નથી મળ્યો. વિવિધ કેટેગરીઓ પસંદ કરવાનો પ્રયાસ કરો.",
+    "readMore": "વધુ વાંચો",
+    "save": "લેખ સંરક્ષિત કરો",
+    "saved": "લેખ સંરક્ષિત!",
+    "loading": "સમાચાર લોડ થઈ રહ્યા છે...",
+    "error": "સમાચાર લોડ કરવામાં ભૂલ",
+    "search": "સમાચાર શોધો...",
+    "category": "કેટેગરી",
+    "searchResults": "માટે શોધ પરિણામો"
+  },
+  "newsDetail": {
+    "publishedBy": "દ્વારા પ્રકાશિત",
+    "on": "પર",
+    "source": "સ્રોત",
+    "author": "લેખક",
+    "saveArticle": "લેખ સંરક્ષિત કરો",
+    "removeSaved": "સંરક્ષિતમાંથી દૂર કરો",
+    "backToFeed": "ફીડ પર પાછો જાઓ"
+  },
+  "savedArticles": {
+    "savedArticles": "સંરક્ષિત લેખો",
+    "noSavedArticles": "તમે હજી કોઈ લેખ સંરક્ષિત કર્યો નથી.",
+    "startSaving": "પછીથી વાંચવા માટે લેખો સંરક્ષિત કરવાનું શરૂ કરો!"
+  },
+  "admin": {
+    "adminDashboard": "વ્યવસ્થાપક ડેશબોર્ડ",
+    "totalUsers": "કુલ વપરાશીઓ",
+    "totalSavedArticles": "કુલ સંરક્ષિત લેખો",
+    "languagePreferences": "ભાષા પસંદગીઓ",
+    "popularCategories": "લોકપ્રિય કેટેગરીઓ",
+    "noData": "કોઈ ડેટા ઉપલબ્ધ નથી"
+  },
+  "common": {
+    "loading": "લોડ થઈ રહ્યું છે...",
+    "error": "ભૂલ",
+    "success": "સફલતા",
+    "cancel": "રદ્દ કરો",
+    "save": "સંરક્ષિત કરો",
+    "delete": "કાઢો",
+    "back": "પાછો",
+    "next": "આગલું",
+    "previous": "પાછલું",
+    "welcome": "સ્વાગત છે"
+  }
+}
