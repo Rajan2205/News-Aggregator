@@ -1,4 +1,4 @@
-# 📰 Global News Aggregator - Complete Project Summary
+# 📰 NewsVista - Complete Project Summary
 
 ## ✅ PROJECT COMPLETION STATUS
 

@@ -1,4 +1,4 @@
-# Global News Aggregator
+# NewsVista - Global News Aggregator
 
 A complete, production-ready multi-language personalized news aggregator web application built with React, Node.js, and MongoDB.
 

@@ -31,7 +31,7 @@ const Navbar = () => {
       <div className="navbar-container">
         <Link to="/" className="navbar-brand">
           <span className="brand-icon">📰</span>
-          <span className="brand-text">Global News</span>
+          <span className="brand-text">NewsVista</span>
         </Link>
 
         {isAuthenticated ? (

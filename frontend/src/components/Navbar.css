@@ -1,15 +1,17 @@
 /**
- * Navbar Styles
+ * Navbar Styles - Modern & Enhanced
  */
 
 .navbar {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--accent) 100%);
   color: white;
   padding: var(--spacing-md) 0;
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.3);
   position: sticky;
   top: 0;
   z-index: 100;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .navbar-container {
@@ -26,18 +28,26 @@
   align-items: center;
   gap: var(--spacing-md);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 800;
   color: white;
   text-decoration: none;
-  transition: transform var(--transition-fast);
+  transition: all var(--transition-fast);
+  letter-spacing: -0.5px;
 }
 
 .navbar-brand:hover {
   transform: scale(1.05);
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
 }
 
 .brand-icon {
   font-size: 2rem;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
 .navbar-menu {
@@ -63,12 +73,28 @@
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--radius-lg);
   transition: all var(--transition-fast);
-  font-weight: 500;
+  font-weight: 600;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: width var(--transition-normal);
 }
 
 .nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.15);
   transform: translateY(-2px);
+}
+
+.nav-link:hover::after {
+  width: 100%;
 }
 
 .navbar-right {
@@ -80,9 +106,11 @@
 .language-selector {
   display: flex;
   gap: var(--spacing-sm);
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.15);
   padding: var(--spacing-sm);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .lang-btn {
@@ -91,7 +119,7 @@
   padding: var(--spacing-sm) var(--spacing-md);
   border-radius: var(--radius-md);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-fast);
   border: 2px solid transparent;
@@ -99,12 +127,15 @@
 
 .lang-btn:hover {
   background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
 }
 
 .lang-btn.active {
-  background-color: white;
+  background: linear-gradient(135deg, white 0%, rgba(255, 255, 255, 0.9) 100%);
   color: var(--primary);
   border-color: white;
+  font-weight: 800;
+  box-shadow: 0 4px 15px -3px rgba(255, 255, 255, 0.3);
 }
 
 .user-info {
@@ -115,8 +146,13 @@
 }
 
 .username {
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .navbar-auth {
@@ -153,3 +189,4 @@
     display: none;
   }
 }
+

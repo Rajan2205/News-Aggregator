@@ -23,7 +23,7 @@ const Home = () => {
       {/* Hero Section */}
       <section className="hero">
         <div className="hero-content">
-          <h1 className="hero-title">📰 Global News Aggregator</h1>
+          <h1 className="hero-title">📰 NewsVista</h1>
           <p className="hero-subtitle">Get personalized news from around the world in your preferred language</p>
           <div className="hero-buttons">
             <Link to="/signup" className="btn btn-primary">
@@ -38,7 +38,7 @@ const Home = () => {
 
       {/* Features Section */}
       <section className="features">
-        <h2>Why Choose Global News?</h2>
+        <h2>Why Choose NewsVista?</h2>
         <div className="features-grid">
           <div className="feature-card">
             <div className="feature-icon">🌍</div>
