@@ -21,12 +21,13 @@ const { authenticateToken } = require('../middleware/auth');
 
 const router = express.Router();
 
-// All news routes require authentication
-router.use(authenticateToken);
-
+// Public news endpoints (no auth required for browsing)
 router.get('/personalized', getPersonalizedNews);
 router.get('/category/:category', getNewsByCategories);
 router.get('/search', searchNewsByQuery);
+
+// Protected endpoints (auth required for saving)
+router.use(authenticateToken);
 router.post('/save', saveArticle);
 router.get('/saved', getSavedArticles);
 router.delete('/saved/:articleId', removeSavedArticle);

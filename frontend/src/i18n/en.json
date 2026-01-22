@@ -46,7 +46,9 @@
     "error": "Error loading news",
     "search": "Search news...",
     "category": "Category",
-    "searchResults": "Search Results for"
+    "searchResults": "Search Results for",
+    "refreshed": "News refreshed successfully!",
+    "autoRefresh": "Auto-refresh every 10 min"
   },
   "newsDetail": {
     "publishedBy": "Published by",

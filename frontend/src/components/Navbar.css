@@ -1,192 +1,172 @@
-/**
- * Navbar Styles - Modern & Enhanced
- */
+/* ===============================
+   EDITORIAL DESIGN SYSTEM
+================================ */
+:root {
+  --nav-bg: #0b1111;
+  --nav-highlight: #145a63;
+  --nav-text: #f7f5ef;
+  --nav-muted: #9ea59c;
+  --pill-bg: #111816;
+  --pill-border: #1c2623;
+}
 
 .navbar {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 50%, var(--accent) 100%);
-  color: white;
-  padding: var(--spacing-md) 0;
-  box-shadow: 0 10px 30px -5px rgba(99, 102, 241, 0.3);
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.navbar-container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  padding: 16px 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 24px;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 24px;
 }
 
 .navbar-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--spacing-md);
-  font-size: 1.5rem;
+  gap: 12px;
+  color: var(--nav-text);
+  font-family: 'Playfair Display', serif;
   font-weight: 800;
-  color: white;
-  text-decoration: none;
-  transition: all var(--transition-fast);
-  letter-spacing: -0.5px;
-}
-
-.navbar-brand:hover {
-  transform: scale(1.05);
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 1.4rem;
 }
 
 .brand-icon {
-  font-size: 2rem;
-  animation: bounce 2s infinite;
+  font-size: 1.5rem;
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+.brand-text {
+  margin-top: 2px;
 }
 
 .navbar-menu {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex: 1;
-  margin: 0 var(--spacing-2xl);
-  gap: var(--spacing-xl);
+  width: 100%;
+  gap: 24px;
 }
 
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: var(--spacing-lg);
+  gap: 18px;
 }
 
 .nav-link {
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-lg);
-  transition: all var(--transition-fast);
+  color: var(--nav-text);
   font-weight: 600;
-  position: relative;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: white;
-  transition: width var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
 }
 
 .nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
-}
-
-.nav-link:hover::after {
-  width: 100%;
+  color: var(--nav-highlight);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: var(--spacing-lg);
+  gap: 14px;
 }
 
 .language-selector {
   display: flex;
-  gap: var(--spacing-sm);
-  background-color: rgba(255, 255, 255, 0.15);
-  padding: var(--spacing-sm);
-  border-radius: var(--radius-xl);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  align-items: center;
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  border-radius: 999px;
+  padding: 6px;
+  gap: 6px;
 }
 
 .lang-btn {
-  background-color: transparent;
-  color: white;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-md);
-  font-size: 0.875rem;
+  background: transparent;
+  color: var(--nav-muted);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 6px 10px;
   font-weight: 700;
+  letter-spacing: 0.4px;
   cursor: pointer;
   transition: all var(--transition-fast);
-  border: 2px solid transparent;
 }
 
+.lang-btn.active,
 .lang-btn:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-  transform: scale(1.05);
-}
-
-.lang-btn.active {
-  background: linear-gradient(135deg, white 0%, rgba(255, 255, 255, 0.9) 100%);
-  color: var(--primary);
-  border-color: white;
-  font-weight: 800;
-  box-shadow: 0 4px 15px -3px rgba(255, 255, 255, 0.3);
+  color: var(--nav-text);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .user-info {
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
-}
-
-.username {
+  color: var(--nav-muted);
   font-weight: 600;
-  white-space: nowrap;
-  background: rgba(255, 255, 255, 0.1);
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.navbar-auth {
-  display: flex;
-  gap: var(--spacing-md);
+.navbar-auth .btn,
+.navbar-right .btn {
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--nav-highlight);
+  border: 1px solid var(--nav-highlight);
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .navbar-menu {
-    flex-direction: column;
-    gap: var(--spacing-md);
-    margin: var(--spacing-lg) 0;
+.navbar-auth .btn:hover,
+.navbar-right .btn:hover {
+  background: #0f4148;
+  border-color: #0f4148;
+}
+
+.navbar-auth .btn.btn-outline,
+.navbar-right .btn.btn-outline {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--nav-text);
+}
+
+.navbar-auth .btn.btn-outline:hover,
+.navbar-right .btn.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 960px) {
+  .navbar {
+    padding: 14px 20px;
   }
 
-  .navbar-links {
-    width: 100%;
+  .navbar-menu {
     flex-direction: column;
-    gap: var(--spacing-md);
+    align-items: flex-start;
   }
 
   .navbar-right {
     width: 100%;
-    flex-direction: column;
-    gap: var(--spacing-md);
-  }
-
-  .language-selector {
-    width: 100%;
-    justify-content: space-around;
-  }
-
-  .brand-text {
-    display: none;
+    justify-content: flex-start;
+    flex-wrap: wrap;
   }
 }
 

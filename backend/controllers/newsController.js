@@ -4,6 +4,7 @@
  */
 
 const { getNews, getNewsByCategory, searchNews } = require('../utils/newsAPI');
+const { translateArticles } = require('../utils/translator');
 const SavedArticle = require('../models/SavedArticle');
 const User = require('../models/User');
 
@@ -13,43 +14,56 @@ const User = require('../models/User');
  */
 const getPersonalizedNews = async (req, res, next) => {
   try {
-    const { page = 1 } = req.query;
+    const { page = 1, language = 'en' } = req.query;
     
-    // Get user's preferences
-    const user = await User.findById(req.userId);
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'User not found',
-      });
-    }
+    console.log(`📰 Getting personalized news - Lang: ${language}, User: ${req.userId ? 'authenticated' : 'anonymous'}`);
 
+    let userLanguage = language;
     let allArticles = [];
     let totalResults = 0;
 
-    // If user has selected categories, fetch news from each
-    if (user.selectedCategories && user.selectedCategories.length > 0) {
-      for (const category of user.selectedCategories) {
-        const result = await getNewsByCategory(user.preferredLanguage, category, page);
-        allArticles = [...allArticles, ...result.articles];
-        totalResults += result.totalResults;
+    // If user is authenticated, get their preferences
+    if (req.userId) {
+      const user = await User.findById(req.userId);
+      if (user) {
+        userLanguage = language || user.preferredLanguage || 'en';
+        
+        // If user has selected categories, fetch from those
+        if (user.selectedCategories && user.selectedCategories.length > 0) {
+          for (const category of user.selectedCategories) {
+            const result = await getNewsByCategory(userLanguage, category, page);
+            allArticles = [...allArticles, ...result.articles];
+            totalResults += result.totalResults;
+          }
+        } else {
+          // Default: fetch general news
+          const result = await getNewsByCategory(userLanguage, 'general', page);
+          allArticles = result.articles;
+          totalResults = result.totalResults;
+        }
       }
-    } else {
-      // Default: fetch general news
-      const result = await getNewsByCategory(user.preferredLanguage, 'general', page);
+    }
+
+    // If not authenticated or no articles yet, fetch general news
+    if (!allArticles || allArticles.length === 0) {
+      const result = await getNewsByCategory(userLanguage, 'general', page);
       allArticles = result.articles;
       totalResults = result.totalResults;
     }
 
+    // Translate articles if language is not English
+    const translatedArticles = await translateArticles(allArticles, userLanguage);
+
     res.status(200).json({
       success: true,
       data: {
-        articles: allArticles.slice(0, 20), // Limit to 20 articles
+        articles: translatedArticles.slice(0, 20),
         totalResults: totalResults,
         page: parseInt(page),
       },
     });
   } catch (error) {
+    console.error('❌ Error in getPersonalizedNews:', error.message);
     next(error);
   }
 };
@@ -63,17 +77,23 @@ const getNewsByCategories = async (req, res, next) => {
     const { category } = req.params;
     const { language = 'en', page = 1 } = req.query;
 
+    console.log(`📰 Getting news by category: ${category}`);
+
     const result = await getNewsByCategory(language, category, page);
+
+    // Translate articles if language is not English
+    const translatedArticles = await translateArticles(result.articles, language);
 
     res.status(200).json({
       success: true,
       data: {
-        articles: result.articles,
+        articles: translatedArticles,
         totalResults: result.totalResults,
         page: parseInt(page),
       },
     });
   } catch (error) {
+    console.error('❌ Error in getNewsByCategories:', error.message);
     next(error);
   }
 };
@@ -95,10 +115,13 @@ const searchNewsByQuery = async (req, res, next) => {
 
     const result = await searchNews(q, language, page);
 
+    // Translate articles if language is not English
+    const translatedArticles = await translateArticles(result.articles, language);
+
     res.status(200).json({
       success: true,
       data: {
-        articles: result.articles,
+        articles: translatedArticles,
         totalResults: result.totalResults,
         page: parseInt(page),
       },

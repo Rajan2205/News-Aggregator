@@ -55,11 +55,18 @@ export const authService = {
 // ===================== NEWS ENDPOINTS =====================
 
 export const newsService = {
-  getPersonalizedNews: (page = 1) => apiClient.get(`/news/personalized?page=${page}`),
-  getNewsByCategory: (category, language = 'en', page = 1) =>
-    apiClient.get(`/news/category/${category}?language=${language}&page=${page}`),
-  searchNews: (query, language = 'en', page = 1) =>
-    apiClient.get(`/news/search?q=${query}&language=${language}&page=${page}`),
+  getPersonalizedNews: (page = 1, language = 'en') => {
+    const lang = language?.split('-')[0] || 'en'; // Convert en-US to en
+    return apiClient.get(`/news/personalized?page=${page}&language=${lang}`);
+  },
+  getNewsByCategory: (category, language = 'en', page = 1) => {
+    const lang = language?.split('-')[0] || 'en'; // Convert en-US to en
+    return apiClient.get(`/news/category/${category}?language=${lang}&page=${page}`);
+  },
+  searchNews: (query, language = 'en', page = 1) => {
+    const lang = language?.split('-')[0] || 'en'; // Convert en-US to en
+    return apiClient.get(`/news/search?q=${query}&language=${lang}&page=${page}`);
+  },
   saveArticle: (data) => apiClient.post('/news/save', data),
   getSavedArticles: (page = 1, limit = 20) =>
     apiClient.get(`/news/saved?page=${page}&limit=${limit}`),

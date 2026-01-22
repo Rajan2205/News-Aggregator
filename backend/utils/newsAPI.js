@@ -10,11 +10,14 @@ const NEWS_API_KEY = process.env.NEWS_API_KEY;
 
 /**
  * Language to country code mapping for News API
+ * Note: News API only supports limited languages (en, ar, de, es, fr, he, it, nl, no, pt, ru, sv, zh)
+ * For unsupported languages like Hindi/Gujarati, we fetch English news from US
+ * Translation happens backend-side using LibreTranslate
  */
 const languageCountryMap = {
   en: 'us',
-  hi: 'in',
-  gu: 'in', // Gujarat region uses India as country
+  hi: 'us',  // Hindi: Get English news from US, translate backend-side
+  gu: 'us',  // Gujarati: Get English news from US, translate backend-side
 };
 
 /**
@@ -27,17 +30,28 @@ const languageCountryMap = {
  */
 const getNews = async (language = 'en', category = 'general', searchQuery = '', page = 1) => {
   try {
+    if (!NEWS_API_KEY) {
+      console.error('❌ NEWS_API_KEY is not set in environment variables');
+      throw new Error('NEWS_API_KEY not configured');
+    }
+
     const countryCode = languageCountryMap[language] || 'us';
+    
+    // News API only supports: en, ar, de, es, fr, he, it, nl, no, pt, ru, sv, zh
+    // For unsupported languages (hi, gu), use English but from the appropriate country
+    const apiLanguage = (language === 'hi' || language === 'gu') ? 'en' : language;
     
     let url = `${NEWS_API_BASE_URL}/top-headlines`;
     const params = {
       country: countryCode,
       category: category || 'general',
-      language: language,
+      language: apiLanguage,
       apiKey: NEWS_API_KEY,
       page: page,
       pageSize: 20,
     };
+
+    console.log(`📨 Fetching ${searchQuery ? 'search' : 'news'} - UI Lang: ${language}, API Lang: ${apiLanguage}, Country: ${countryCode}, Category: ${category}, Page: ${page}`);
 
     // If search query is provided, use search instead
     if (searchQuery && searchQuery.trim()) {
@@ -49,14 +63,18 @@ const getNews = async (language = 'en', category = 'general', searchQuery = '', 
 
     const response = await axios.get(url, { params });
 
+    console.log(`✅ News API responded with ${response.data.articles?.length || 0} articles`);
+    console.log(`📊 Response status: ${response.data.status}, Total Results: ${response.data.totalResults}`);
+
     return {
       status: response.data.status,
       totalResults: response.data.totalResults,
       articles: response.data.articles || [],
     };
   } catch (error) {
-    console.error('News API Error:', error.message);
-    throw new Error('Failed to fetch news from external API');
+    console.error('❌ News API Error:', error.response?.data || error.message);
+    console.error('📍 Full error:', error);
+    throw new Error(`Failed to fetch news: ${error.message}`);
   }
 };
 
