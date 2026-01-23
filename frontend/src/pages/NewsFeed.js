@@ -27,7 +27,19 @@ const NewsFeed = () => {
   const [successMessage, setSuccessMessage] = useState('');
   const [refreshPageCounter, setRefreshPageCounter] = useState(1);
 
-  const CATEGORIES = ['all', 'business', 'entertainment', 'general', 'health', 'science', 'sports', 'technology'];
+  const CATEGORIES = [
+    'all',
+    'business',
+    'entertainment',
+    'general',
+    'health',
+    'science',
+    'sports',
+    'technology',
+    'politics',
+    'environment',
+    'travel',
+  ];
 
   const fetchNews = async () => {
     setLoading(true);
@@ -243,7 +255,7 @@ const NewsFeed = () => {
                   setPage(1);
                 }}
               >
-                {t(`categories.${category === 'all' ? 'general' : category}`)}
+                {t(`categories.${category}`, category)}
               </button>
             ))}
           </div>

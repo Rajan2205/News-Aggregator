@@ -1,12 +1,12 @@
 /**
  * Navbar Component
- * Main navigation bar with language switcher
+ * Main navigation bar with language switcher and dark mode toggle
  */
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FiHome, FiBookmark, FiLogOut, FiSettings } from 'react-icons/fi';
+import { FiHome, FiBookmark, FiLogOut, FiSettings, FiMoon, FiSun } from 'react-icons/fi';
 import { useAuth } from '../hooks/useAuth';
 import './Navbar.css';
 
@@ -14,6 +14,16 @@ const Navbar = () => {
   const { t, i18n } = useTranslation();
   const { logout, user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const [darkMode, setDarkMode] = useState(false);
+
+  // Load dark mode preference on mount
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+      setDarkMode(true);
+      document.body.classList.add('dark-mode');
+    }
+  }, []);
 
   const handleLogout = () => {
     logout();
@@ -22,8 +32,20 @@ const Navbar = () => {
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
-    // Persist language preference to localStorage
     localStorage.setItem('preferredLanguage', lng);
+  };
+
+  const toggleDarkMode = () => {
+    const newMode = !darkMode;
+    setDarkMode(newMode);
+    
+    if (newMode) {
+      document.body.classList.add('dark-mode');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.body.classList.remove('dark-mode');
+      localStorage.setItem('theme', 'light');
+    }
   };
 
   return (
@@ -51,6 +73,14 @@ const Navbar = () => {
             </div>
 
             <div className="navbar-right">
+              <button
+                className="theme-toggle"
+                onClick={toggleDarkMode}
+                title={darkMode ? 'Light Mode' : 'Dark Mode'}
+              >
+                {darkMode ? <FiSun /> : <FiMoon />}
+              </button>
+
               <div className="language-selector">
                 <button
                   className={`lang-btn ${i18n.language === 'en' ? 'active' : ''}`}
@@ -86,6 +116,13 @@ const Navbar = () => {
           </div>
         ) : (
           <div className="navbar-auth">
+            <button
+              className="theme-toggle"
+              onClick={toggleDarkMode}
+              title={darkMode ? 'Light Mode' : 'Dark Mode'}
+            >
+              {darkMode ? <FiSun /> : <FiMoon />}
+            </button>
             <Link to="/login" className="btn btn-outline btn-sm">
               {t('auth.login')}
             </Link>

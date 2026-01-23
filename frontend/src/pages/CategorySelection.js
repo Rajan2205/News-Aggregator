@@ -18,6 +18,9 @@ const CATEGORIES = [
   'science',
   'sports',
   'technology',
+  'politics',
+  'environment',
+  'travel',
 ];
 
 const CategorySelection = () => {
@@ -44,7 +47,7 @@ const CategorySelection = () => {
     setError('');
 
     try {
-      const response = await preferencesService.updatePreferences({
+      await preferencesService.updatePreferences({
         selectedCategories,
       });
 
@@ -87,6 +90,9 @@ const CategorySelection = () => {
                 {category === 'science' && '🔬'}
                 {category === 'sports' && '⚽'}
                 {category === 'technology' && '💻'}
+                {category === 'politics' && '🏛️'}
+                {category === 'environment' && '🌿'}
+                {category === 'travel' && '✈️'}
               </span>
               <span className="category-name">{t(`categories.${category}`)}</span>
             </button>

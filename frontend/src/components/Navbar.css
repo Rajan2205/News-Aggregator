@@ -91,6 +91,27 @@
   gap: 14px;
 }
 
+/* Theme Toggle Button */
+.theme-toggle {
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  color: var(--nav-text);
+  border-radius: 999px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: scale(1.05);
+}
+
 .language-selector {
   display: flex;
   align-items: center;
@@ -123,6 +144,12 @@
 .user-info {
   color: var(--nav-muted);
   font-weight: 600;
+}
+
+.navbar-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .navbar-auth .btn,

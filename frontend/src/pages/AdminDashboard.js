@@ -18,14 +18,14 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Check if user is admin
-  if (user?.role !== 'admin') {
-    return <Navigate to="/feed" replace />;
-  }
-
   useEffect(() => {
     fetchStats();
   }, []);
+
+  // Redirect non-admin users after hooks are registered
+  if (user?.role !== 'admin') {
+    return <Navigate to="/feed" replace />;
+  }
 
   const fetchStats = async () => {
     setLoading(true);

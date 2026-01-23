@@ -22,10 +22,20 @@
     "signingUp": "સાઇન અપ કરવામાં આવી રહ્યું છે...",
     "invalidCredentials": "અમાન્ય ઇમેલ અથવા પાસવર્ડ",
     "registrationSuccess": "નોંધણી સફળ! કૃપયા લૉગિન કરો.",
-    "loginSuccess": "લૉગિન સફળ!"
+    "loginSuccess": "લૉગિન સફળ!",
+    "passwordsDoNotMatch": "પાસવર્ડ મેળ નહીં ખાય",
+    "passwordNotStrong": "પાસવર્ડ આવશ્યકતાઓ પૂરી નથી કરે",
+    "passwordRequirements": "પાસવર્ડ આવશ્યકતાઓ",
+    "requirement": {
+      "length": "8-20 અક્ષર લાંબું",
+      "uppercase": "ઓછામાં ઓછો 1 મોટો અક્ષર (A-Z)",
+      "number": "ઓછામાં ઓછો 1 સંખ્યા (0-9)",
+      "special": "ઓછામાં ઓછું 1 વિશેષ અક્ષર (!@#$%^&* વગેરે)"
+    }
   },
   "categories": {
     "selectCategories": "તમારી પસંદીદા કેટેગરીઓ પસંદ કરો",
+    "all": "બધા સમાચાર",
     "business": "વ્યવસાય",
     "entertainment": "મનોરંજન",
     "general": "સામાન્ય",
@@ -33,6 +43,9 @@
     "science": "વિજ્ઞાન",
     "sports": "રમત",
     "technology": "તકનીકી",
+    "politics": "રાજકારણ",
+    "environment": "પર્યાવરણ",
+    "travel": "પ્રવાસ",
     "selectAtLeastOne": "કૃપયા ઓછામાં ઓછી એક કેટેગરી પસંદ કરો",
     "continue": "સમાચારો પર ચાલુ રાખો"
   },

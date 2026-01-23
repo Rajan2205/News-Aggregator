@@ -127,6 +127,69 @@
   margin-top: auto;
 }
 
+/* Share Container */
+.share-container {
+  position: relative;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.share-menu {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 8px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 8px;
+  min-width: 160px;
+  z-index: 10;
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.share-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.share-option:hover {
+  background: var(--bg-lighter);
+  color: var(--primary);
+}
+
+.share-option svg {
+  font-size: 1.1rem;
+}
+
 .card-footer a {
   flex: 1;
   text-align: center;
@@ -160,6 +223,65 @@
 .card-footer button:hover {
   background: var(--primary);
   border-color: var(--primary);
+}
+
+/* Dark Mode Styles for News Card */
+body.dark-mode .news-card {
+  background: var(--dark-card);
+  border-color: var(--dark-border);
+}
+
+body.dark-mode .news-card:hover {
+  border-color: var(--primary-light);
+}
+
+body.dark-mode .card-title {
+  color: var(--dark-text);
+}
+
+body.dark-mode .card-description {
+  color: var(--dark-text-light);
+}
+
+body.dark-mode .save-btn {
+  background: rgba(20, 20, 20, 0.9);
+  color: var(--dark-text);
+}
+
+body.dark-mode .save-btn:hover,
+body.dark-mode .save-btn.saved {
+  background: var(--primary);
+  color: white;
+}
+
+body.dark-mode .share-menu {
+  background: var(--dark-card);
+  border-color: var(--dark-border);
+}
+
+body.dark-mode .share-option {
+  color: var(--dark-text);
+}
+
+body.dark-mode .share-option:hover {
+  background: var(--dark-bg);
+  color: var(--primary-light);
+}
+
+body.dark-mode .source {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+body.dark-mode .card-footer button {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+  border-color: var(--dark-border);
+}
+
+body.dark-mode .card-footer button:hover {
+  background: var(--primary);
+  color: white;
 }
 
 /* Responsive */

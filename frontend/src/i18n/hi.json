@@ -22,10 +22,20 @@
     "signingUp": "साइन अप किया जा रहा है...",
     "invalidCredentials": "अमान्य ईमेल या पासवर्ड",
     "registrationSuccess": "पंजीकरण सफल! कृपया लॉगिन करें।",
-    "loginSuccess": "लॉगिन सफल!"
+    "loginSuccess": "लॉगिन सफल!",
+    "passwordsDoNotMatch": "पासवर्ड मेल नहीं खाते",
+    "passwordNotStrong": "पासवर्ड आवश्यकताओं को पूरा नहीं करता",
+    "passwordRequirements": "पासवर्ड आवश्यकताएं",
+    "requirement": {
+      "length": "8-20 वर्ण लंबा",
+      "uppercase": "कम से कम 1 बड़ा अक्षर (A-Z)",
+      "number": "कम से कम 1 संख्या (0-9)",
+      "special": "कम से कम 1 विशेष वर्ण (!@#$%^&* आदि)"
+    }
   },
   "categories": {
     "selectCategories": "अपनी पसंदीदा श्रेणियां चुनें",
+    "all": "सभी समाचार",
     "business": "व्यापार",
     "entertainment": "मनोरंजन",
     "general": "सामान्य",
@@ -33,6 +43,9 @@
     "science": "विज्ञान",
     "sports": "खेल",
     "technology": "तकनीकी",
+    "politics": "राजनीति",
+    "environment": "पर्यावरण",
+    "travel": "यात्रा",
     "selectAtLeastOne": "कृपया कम से कम एक श्रेणी चुनें",
     "continue": "समाचार जारी रखें"
   },

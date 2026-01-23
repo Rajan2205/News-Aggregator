@@ -20,6 +20,24 @@ const languageCountryMap = {
   gu: 'us',  // Gujarati: Get English news from US, translate backend-side
 };
 
+// NewsAPI supported top-headline categories
+const TOP_HEADLINE_CATEGORIES = new Set([
+  'business',
+  'entertainment',
+  'general',
+  'health',
+  'science',
+  'sports',
+  'technology',
+]);
+
+// Extra categories resolved via search queries
+const CUSTOM_CATEGORY_QUERIES = {
+  politics: 'politics OR government',
+  environment: 'environment OR climate',
+  travel: 'travel OR tourism',
+};
+
 /**
  * Get news articles based on language, category, and search query
  * @param {string} language - Language code (en, hi, gu)
@@ -82,7 +100,14 @@ const getNews = async (language = 'en', category = 'general', searchQuery = '', 
  * Get news by specific category
  */
 const getNewsByCategory = async (language = 'en', category = 'general', page = 1) => {
-  return getNews(language, category, '', page);
+  const normalizedCategory = (category || 'general').toLowerCase();
+
+  if (TOP_HEADLINE_CATEGORIES.has(normalizedCategory)) {
+    return getNews(language, normalizedCategory, '', page);
+  }
+
+  const searchQuery = CUSTOM_CATEGORY_QUERIES[normalizedCategory] || normalizedCategory;
+  return getNews(language, 'general', searchQuery, page);
 };
 
 /**

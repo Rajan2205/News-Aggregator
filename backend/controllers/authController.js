@@ -7,6 +7,30 @@ const User = require('../models/User');
 const { hashPassword, comparePassword } = require('../utils/passwordUtils');
 const { generateToken } = require('../utils/tokenUtils');
 
+const PASSWORD_REGEX = {
+  length: /^.{8,20}$/,
+  hasUpperCase: /[A-Z]/,
+  hasNumber: /[0-9]/,
+  hasSpecialChar: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>/?]/,
+};
+
+const validatePassword = (password) => {
+  const errors = [];
+  if (!PASSWORD_REGEX.length.test(password)) {
+    errors.push('Password must be 8-20 characters long');
+  }
+  if (!PASSWORD_REGEX.hasUpperCase.test(password)) {
+    errors.push('Password must contain at least one uppercase letter');
+  }
+  if (!PASSWORD_REGEX.hasNumber.test(password)) {
+    errors.push('Password must contain at least one number');
+  }
+  if (!PASSWORD_REGEX.hasSpecialChar.test(password)) {
+    errors.push('Password must contain at least one special character');
+  }
+  return errors;
+};
+
 /**
  * Register a new user
  * POST /api/auth/register
@@ -20,6 +44,16 @@ const register = async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: 'Please provide name, email, and password',
+      });
+    }
+
+    // Validate password strength
+    const passwordErrors = validatePassword(password);
+    if (passwordErrors.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Password does not meet requirements',
+        details: passwordErrors,
       });
     }
 
